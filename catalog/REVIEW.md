@@ -50,3 +50,8 @@ Hoje só a MSI MAG Z790 TOMAHAWK WIFI tem compartilhamento cadastrado (M2_3 em m
 - Thermalright (Assassin X 120 R SE, Peerless Assassin 120 SE), DeepCool LE520, CM 240L Core,
   Arctic LF III: o fabricante não publica TDP; ficou `null` (o motor não avisa TDP nesses casos).
 - Suporte a LGA1851 assumido para todo cooler com montagem LGA1700 (mesma furação).
+
+## Frete das lojas (catalog/stores.ts)
+
+Valores de frete, mínimos de frete grátis (Amazon R$ 99, Mercado Livre R$ 79), CEPs de origem e
+prazos são estimativas a partir das políticas públicas. Conferir antes de divulgar.
