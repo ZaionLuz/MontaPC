@@ -56,3 +56,15 @@ Mudanças de preço, PIX ou estoque viram histórico. Queda acima de 50% de uma 
 
 O job roda por `GET /api/cron/prices` com `Authorization: Bearer $CRON_SECRET`
 (agendado em `vercel.json`) ou pelo botão do painel `/admin` (senha em `ADMIN_PASSWORD`).
+
+## Funcionalidades
+
+- **Montador** (`/montar`) com checagem de compatibilidade, sugestão por orçamento (`/simples`) e comparação de builds (`/comparar`). Builds salvas viram link curto (`/b/<código>`).
+- **Compra pronta** (`/comprar`): cenários menor preço / uma loja / até duas lojas, com frete pelo CEP (regras por loja ou Melhor Envio).
+- **Notebooks** (`/notebooks`): filtro por uso e notas de upgrade.
+- **Página da peça** (`/peca/<slug>`): ofertas, histórico de preço, alerta por e-mail, usados conferidos e ficha técnica.
+- **Admin** (`/admin`): revisão de matching, importação CSV de ofertas e cadastro de usados.
+- **Atualização de preços**: `pnpm prices:update` ou o cron `/api/cron/prices` (Bearer `CRON_SECRET`).
+- **SEO e institucional**: `sitemap.xml`, `robots.txt`, OpenGraph, `/transparencia` e `/privacidade` (LGPD).
+
+Variáveis de ambiente: veja `.env.example`. Pendências que dependem de contas externas: `TODO.md`.
