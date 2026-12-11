@@ -1,6 +1,7 @@
 "use client";
 
 import { MinusIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { BuildSelection } from "@/domain/build";
@@ -92,7 +93,13 @@ export function SlotList({
                         {e.quantity > 1 && (
                           <span className="num font-semibold">{e.quantity}× </span>
                         )}
-                        {item.brand} {item.model}
+                        <Link
+                          href={`/peca/${item.slug}`}
+                          className="hover:underline"
+                          target="_blank"
+                        >
+                          {item.brand} {item.model}
+                        </Link>
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1">
                         {specSummary(item)
