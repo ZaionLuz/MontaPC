@@ -105,3 +105,4 @@ export * from "./feed";
 export function atStore(name: string): string {
   return /^(mercado|magazine)/i.test(name) ? `no ${name}` : `na ${name}`;
 }
+export * from "./history";
