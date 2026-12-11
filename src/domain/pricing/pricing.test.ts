@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestOffer, formatBRL, isStale, totals, type OfferSummary } from ".";
+import { atStore, bestOffer, formatBRL, isStale, staleCutoff, totals, type OfferSummary } from ".";
 
 const now = new Date("2026-12-11T12:00:00Z");
 const offer = (o: Partial<OfferSummary>): OfferSummary => ({
@@ -63,5 +63,18 @@ describe("preços", () => {
   it("formata em reais", () => {
     expect(formatBRL(123456)).toBe("R$ 1.234,56");
     expect(formatBRL(123456, { short: true })).toBe("R$ 1.235");
+  });
+});
+
+describe("atStore", () => {
+  it("usa o artigo certo", () => {
+    expect(atStore("KaBuM!")).toBe("na KaBuM!");
+    expect(atStore("Mercado Livre")).toBe("no Mercado Livre");
+  });
+});
+
+describe("staleCutoff", () => {
+  it("é 24h antes de agora", () => {
+    expect(staleCutoff(now).toISOString()).toBe("2026-12-10T12:00:00.000Z");
   });
 });

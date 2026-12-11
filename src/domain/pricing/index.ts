@@ -35,6 +35,11 @@ export function bestOffer<T extends OfferSummary>(offers: T[]): T | null {
   return best;
 }
 
+/** Ofertas checadas antes disso estão desatualizadas. */
+export function staleCutoff(now: Date = new Date()): Date {
+  return new Date(now.getTime() - STALE_AFTER_MS);
+}
+
 export function isStale(checkedAt: string | Date, now: Date = new Date()): boolean {
   return now.getTime() - new Date(checkedAt).getTime() > STALE_AFTER_MS;
 }
@@ -92,4 +97,11 @@ const brlShort = new Intl.NumberFormat("pt-BR", {
 
 export function formatBRL(cents: number, opts: { short?: boolean } = {}): string {
   return (opts.short ? brlShort : brl).format(cents / 100).replace(/ /g, " ");
+}
+export * from "./offer-update";
+export * from "./feed";
+
+/** "na KaBuM!", "no Mercado Livre". */
+export function atStore(name: string): string {
+  return /^(mercado|magazine)/i.test(name) ? `no ${name}` : `na ${name}`;
 }
