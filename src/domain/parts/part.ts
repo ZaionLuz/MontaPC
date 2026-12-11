@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "../zod";
 import type { PartType } from "./constants";
 import { SPECS_SCHEMA_BY_TYPE, type SpecsByType } from "./specs";
 import { slugify } from "./slug";
