@@ -8,13 +8,16 @@ export function SiteHeader() {
         <Link href="/" className="wide text-lg font-bold">
           Monta<span className="text-accent">PC</span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
-          <Link href="/montar" className="hover:bg-surface-2 rounded-md px-3 py-1.5">
+        <nav aria-label="Principal" className="flex items-center gap-0.5 text-sm sm:gap-1">
+          <Link href="/montar" className="hover:bg-surface-2 rounded-md px-2 py-1.5 sm:px-3">
             Montar
           </Link>
-          <Link href="/simples" className="hover:bg-surface-2 rounded-md px-3 py-1.5">
-            <span className="sm:hidden">Por orçamento</span>
+          <Link href="/simples" className="hover:bg-surface-2 rounded-md px-2 py-1.5 sm:px-3">
+            <span className="sm:hidden">Orçamento</span>
             <span className="max-sm:hidden">Sugestões por orçamento</span>
+          </Link>
+          <Link href="/notebooks" className="hover:bg-surface-2 rounded-md px-2 py-1.5 sm:px-3">
+            Notebooks
           </Link>
         </nav>
         <div className="ml-auto">
