@@ -1,0 +1,229 @@
+// MontaPC — modelo de dados.
+// Valores monetários sempre em centavos (Int). Specs de peça em JSON validado por zod (src/domain/parts/specs.ts).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PartType {
+  CPU
+  MOTHERBOARD
+  RAM
+  GPU
+  STORAGE
+  PSU
+  CASE
+  COOLER
+  NOTEBOOK
+}
+
+enum OfferCondition {
+  NEW
+  REFURBISHED
+}
+
+enum MatchStatus {
+  AUTO
+  APPROVED
+  PENDING_REVIEW
+  REJECTED
+}
+
+enum OfferSource {
+  API
+  FEED
+  CSV
+  DEMO
+}
+
+/// Peça do catálogo (inclui notebooks, para reaproveitar ofertas, histórico, alertas e frete).
+model Part {
+  id        String   @id @default(cuid())
+  type      PartType
+  brand     String
+  model     String
+  slug      String   @unique
+  /// JSON validado por zod conforme `type`.
+  specs     Json
+  imageUrl  String?
+  /// Ex.: "B0BX..." / EAN / MPN — ajuda a casar anúncios.
+  mpn       String?
+  ean       String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  offers       Offer[]
+  buildItems   BuildItem[]
+  priceAlerts  PriceAlert[]
+  manualOffers ManualOffer[]
+
+  @@index([type, active])
+  @@index([brand])
+}
+
+model Store {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  website      String
+  /// Política de frete da loja (zod: src/domain/shipping). Ex.: { freeAboveCents, flatCents }.
+  shippingRule Json?
+  /// CEP de origem, usado no cálculo de frete.
+  originZip    String?
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  offers     Offer[]
+  sourceRuns PriceSourceRun[]
+  clickLogs  ClickLog[]
+}
+
+model Offer {
+  id               String         @id @default(cuid())
+  partId           String
+  storeId          String
+  /// ID do anúncio/produto na loja.
+  externalId       String
+  title            String
+  priceCents       Int
+  pixPriceCents    Int?
+  installments     Int?
+  installmentCents Int?
+  url              String
+  affiliateUrl     String?
+  inStock          Boolean        @default(true)
+  condition        OfferCondition @default(NEW)
+  source           OfferSource
+  /// 0..1 — confiança do casamento anúncio x peça.
+  matchConfidence  Float          @default(1)
+  matchStatus      MatchStatus    @default(AUTO)
+  /// Fora do escopo agora: margem própria (desligada por flag RESALE_ENABLED).
+  marginCents      Int?
+  priceCheckedAt   DateTime       @default(now())
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  part      Part           @relation(fields: [partId], references: [id], onDelete: Cascade)
+  store     Store          @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  history   PriceHistory[]
+  clickLogs ClickLog[]
+
+  @@unique([storeId, externalId])
+  @@index([partId, matchStatus])
+}
+
+model PriceHistory {
+  id            String   @id @default(cuid())
+  offerId       String
+  priceCents    Int
+  pixPriceCents Int?
+  inStock       Boolean
+  capturedAt    DateTime @default(now())
+
+  offer Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@index([offerId, capturedAt])
+}
+
+/// Uma execução do job de preços para uma loja (painel de saúde no /admin).
+model PriceSourceRun {
+  id           String    @id @default(cuid())
+  storeId      String
+  startedAt    DateTime  @default(now())
+  finishedAt   DateTime?
+  ok           Boolean   @default(false)
+  offersSeen   Int       @default(0)
+  offersSaved  Int       @default(0)
+  pendingCount Int       @default(0)
+  error        String?
+
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@index([storeId, startedAt])
+}
+
+model Build {
+  id         String   @id @default(cuid())
+  /// Código do link público curto: /b/<shortCode>
+  shortCode  String   @unique
+  name       String   @default("Minha build")
+  authorName String?
+  /// Build de origem quando duplicada.
+  forkedFrom String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  items        BuildItem[]
+  manualOffers ManualOffer[]
+}
+
+model BuildItem {
+  id            String  @id @default(cuid())
+  buildId       String
+  partId        String
+  quantity      Int     @default(1)
+  /// Quando o usuário escolheu um anúncio usado para esta peça.
+  manualOfferId String?
+
+  build       Build        @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  part        Part         @relation(fields: [partId], references: [id], onDelete: Restrict)
+  manualOffer ManualOffer? @relation(fields: [manualOfferId], references: [id], onDelete: SetNull)
+
+  @@index([buildId])
+}
+
+/// Anúncio usado colado pelo usuário (OLX/Marketplace). Sem scraping: só o que o usuário informou.
+model ManualOffer {
+  id         String   @id @default(cuid())
+  buildId    String
+  partId     String
+  url        String
+  priceCents Int
+  platform   String
+  note       String?
+  createdAt  DateTime @default(now())
+
+  build      Build       @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  part       Part        @relation(fields: [partId], references: [id], onDelete: Cascade)
+  buildItems BuildItem[]
+}
+
+model PriceAlert {
+  id                String    @id @default(cuid())
+  email             String
+  partId            String
+  targetCents       Int
+  /// Token para confirmar e cancelar (link no e-mail).
+  token             String    @unique
+  confirmedAt       DateTime?
+  lastNotifiedAt    DateTime?
+  lastNotifiedCents Int?
+  unsubscribedAt    DateTime?
+  createdAt         DateTime  @default(now())
+
+  part Part @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@unique([email, partId])
+}
+
+/// Clique em link de loja. Sem dados pessoais (sem IP, sem user-agent).
+model ClickLog {
+  id        String   @id @default(cuid())
+  offerId   String
+  storeId   String
+  /// Origem do clique: "build", "part", "checkout"...
+  context   String
+  createdAt DateTime @default(now())
+
+  offer Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@index([storeId, createdAt])
+}
