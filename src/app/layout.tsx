@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { Archivo } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -12,7 +13,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: { default: "MontaPC: monte seu PC com compatibilidade e frete", template: "%s | MontaPC" },
   applicationName: "MontaPC",
   openGraph: { type: "website", locale: "pt_BR", siteName: "MontaPC" },

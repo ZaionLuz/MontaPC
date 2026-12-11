@@ -68,3 +68,13 @@ O job roda por `GET /api/cron/prices` com `Authorization: Bearer $CRON_SECRET`
 - **SEO e institucional**: `sitemap.xml`, `robots.txt`, OpenGraph, `/transparencia` e `/privacidade` (LGPD).
 
 Variáveis de ambiente: veja `.env.example`. Pendências que dependem de contas externas: `TODO.md`.
+
+## Deploy grátis na Vercel (passo a passo)
+
+1. Em vercel.com, **Add New → Project** e importe este repositório.
+2. No projeto, **Storage → Create → Neon (Postgres)** e conecte ao projeto. A `DATABASE_URL` entra sozinha.
+3. Em **Settings → Environment Variables**, crie `ADMIN_PASSWORD` e `CRON_SECRET` (qualquer texto longo).
+4. **Deployments → Redeploy.** O build aplica as migrações e cadastra o catálogo sozinho (`scripts/vercel-build.sh`).
+
+Pronto: o site fica em `https://<projeto>.vercel.app`, o cron atualiza preços uma vez por dia
+e o admin está em `/admin`. O resto (Mercado Livre, afiliados, e-mail) é opcional: veja `TODO.md`.

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-url";
 import { catalogParts } from "../../catalog/parts";
 
-const base = (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+const base = siteUrl();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/montar", "/simples", "/notebooks", "/transparencia", "/privacidade"];

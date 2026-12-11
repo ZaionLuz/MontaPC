@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { siteUrl } from "@/lib/site-url";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { confirmEmail, priceEmail, shouldNotify } from "@/domain/alerts";
 import { formatBRL } from "@/domain/pricing";
@@ -6,9 +7,7 @@ import type { EmailSender } from "@/integrations/email/email";
 
 export const MAX_ALERTS_PER_EMAIL = 20;
 
-export function siteUrl(env: NodeJS.ProcessEnv = process.env): string {
-  return (env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-}
+export { siteUrl };
 
 const newToken = () => randomBytes(24).toString("base64url");
 
