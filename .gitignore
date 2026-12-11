@@ -1,0 +1,32 @@
+# deps
+/node_modules
+/.pnp
+.pnp.*
+
+# testes
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+
+# next.js
+/.next/
+/out/
+/build
+
+# prisma (client gerado)
+/src/generated/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+
+# env (só o exemplo é versionado)
+.env*
+!.env.example
+
+.vercel
+*.tsbuildinfo
+next-env.d.ts
