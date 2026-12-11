@@ -9,10 +9,16 @@ export function SiteFooter() {
           uma comissão, sem custo extra para você. Isso não muda a ordem dos preços.
         </p>
         <nav aria-label="Institucional" className="flex gap-4">
-          <Link href="/transparencia" className="hover:text-foreground underline-offset-2 hover:underline">
+          <Link
+            href="/transparencia"
+            className="hover:text-foreground underline-offset-2 hover:underline"
+          >
             Transparência
           </Link>
-          <Link href="/privacidade" className="hover:text-foreground underline-offset-2 hover:underline">
+          <Link
+            href="/privacidade"
+            className="hover:text-foreground underline-offset-2 hover:underline"
+          >
             Privacidade
           </Link>
         </nav>
