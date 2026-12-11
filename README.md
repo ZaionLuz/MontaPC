@@ -21,6 +21,7 @@ pnpm dev
 | ------------------------------------------------------- | ---------------------------- |
 | `pnpm lint` / `pnpm format:check` / `pnpm typecheck`    | Qualidade                    |
 | `pnpm test`                                             | Testes de unidade (Vitest)   |
+| `pnpm build && pnpm test:e2e`                           | Testes e2e (Playwright)      |
 | `pnpm db:reset`                                         | Recria o banco e roda o seed |
 | `pnpm parts:import arquivo.csv [--dry-run] [--partial]` | Importa peças por CSV        |
 
