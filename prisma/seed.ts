@@ -56,20 +56,34 @@ async function main() {
       });
       const hasHistory = await db.priceHistory.count({ where: { offerId: offer.id } });
       if (!hasHistory) {
-        await db.priceHistory.create({
-          data: {
-            offerId: offer.id,
-            priceCents: o.priceCents,
-            pixPriceCents: o.pixPriceCents,
-            inStock: o.inStock,
-          },
-        });
+        // Histórico FICTÍCIO de 60 dias (só demo): variações semanais suaves até o preço atual.
+        await db.priceHistory.createMany({ data: demoHistory(offer.id, o) });
       }
     }
     console.log(`Ofertas de demonstração: ${offers.length}`);
   } finally {
     await db.$disconnect();
   }
+}
+
+function demoHistory(
+  offerId: string,
+  o: { externalId: string; priceCents: number; pixPriceCents: number | null; inStock: boolean },
+) {
+  let h = 0;
+  for (const ch of o.externalId) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const rows = [];
+  for (let week = 8; week >= 0; week--) {
+    const swing = week === 0 ? 1 : 1 + (((h >> week) % 13) - 4) / 100;
+    rows.push({
+      offerId,
+      priceCents: Math.round(o.priceCents * swing),
+      pixPriceCents: o.pixPriceCents ? Math.round(o.pixPriceCents * swing) : null,
+      inStock: o.inStock,
+      capturedAt: new Date(Date.now() - week * 7 * 86_400_000),
+    });
+  }
+  return rows;
 }
 
 main().catch((e) => {
