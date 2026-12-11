@@ -13,7 +13,8 @@ export function SiteHeader() {
             Montar
           </Link>
           <Link href="/simples" className="hover:bg-surface-2 rounded-md px-3 py-1.5">
-            Sugestões por orçamento
+            <span className="sm:hidden">Por orçamento</span>
+            <span className="max-sm:hidden">Sugestões por orçamento</span>
           </Link>
         </nav>
         <div className="ml-auto">
