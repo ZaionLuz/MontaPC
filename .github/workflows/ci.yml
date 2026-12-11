@@ -46,3 +46,5 @@ jobs:
         run: pnpm test
       - name: Migrações e seed
         run: pnpm db:deploy && pnpm db:seed
+      - name: Build
+        run: pnpm build
