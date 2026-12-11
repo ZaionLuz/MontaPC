@@ -1,0 +1,3 @@
+type;brand;model;mpn;specs.kind;specs.sockets;specs.heightMm;specs.radiatorMm;specs.tdpW;specs.fans;specs.rgb
+COOLER;DeepCool;AG400;R-AG400-BKNNMN-G-1;AIR;AM4|AM5|LGA1700|LGA1851;150;null;220;1;não
+COOLER;Exemplo;AIO 360 Teste;;AIO;AM5|LGA1700;null;360;null;3;sim
