@@ -191,19 +191,25 @@ model BuildItem {
 }
 
 /// Anúncio usado colado pelo usuário (OLX/Marketplace). Sem scraping: só o que o usuário informou.
+/// Oferta usada cadastrada à mão (OLX, Facebook etc.). Sem raspagem dessas plataformas.
+/// Sem buildId: curadoria do admin, aparece na página da peça.
 model ManualOffer {
   id         String   @id @default(cuid())
-  buildId    String
+  buildId    String?
   partId     String
   url        String
   priceCents Int
   platform   String
   note       String?
+  city       String?
+  active     Boolean  @default(true)
   createdAt  DateTime @default(now())
 
-  build      Build       @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  build      Build?      @relation(fields: [buildId], references: [id], onDelete: Cascade)
   part       Part        @relation(fields: [partId], references: [id], onDelete: Cascade)
   buildItems BuildItem[]
+
+  @@index([partId, active])
 }
 
 model PriceAlert {
