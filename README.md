@@ -17,13 +17,14 @@ pnpm dev
 
 ## Scripts
 
-| Comando                                                 | O que faz                    |
-| ------------------------------------------------------- | ---------------------------- |
-| `pnpm lint` / `pnpm format:check` / `pnpm typecheck`    | Qualidade                    |
-| `pnpm test`                                             | Testes de unidade (Vitest)   |
-| `pnpm build && pnpm test:e2e`                           | Testes e2e (Playwright)      |
-| `pnpm db:reset`                                         | Recria o banco e roda o seed |
-| `pnpm parts:import arquivo.csv [--dry-run] [--partial]` | Importa peças por CSV        |
+| Comando                                                           | O que faz                    |
+| ----------------------------------------------------------------- | ---------------------------- |
+| `pnpm lint` / `pnpm format:check` / `pnpm typecheck`              | Qualidade                    |
+| `pnpm test`                                                       | Testes de unidade (Vitest)   |
+| `pnpm build && pnpm test:e2e`                                     | Testes e2e (Playwright)      |
+| `pnpm db:reset`                                                   | Recria o banco e roda o seed |
+| `pnpm parts:import arquivo.csv [--dry-run] [--partial]`           | Importa peças por CSV        |
+| `pnpm prices:update [--only id] [--csv loja=arq.csv] [--dry-run]` | Atualiza preços              |
 
 ## Estrutura
 
@@ -38,3 +39,20 @@ Colunas obrigatórias: `type`, `brand`, `model`. Opcionais: `slug`, `mpn`, `ean`
 `specs` (JSON completo) e colunas `specs.<campo>` (ex.: `specs.socket`, `specs.powerConnectors.pcie8pin`).
 Separador `,` ou `;`. Listas com `|` (`AM4|AM5`), booleanos `sim`/`não`, decimais com vírgula.
 Os campos de cada tipo estão em `src/domain/parts/specs.ts`. Exemplo: `catalog/examples/parts-example.csv`.
+
+## Preços
+
+Cada origem de preço implementa `PriceSource` (`src/integrations/prices/types.ts`):
+
+- **Mercado Livre**: API oficial de busca. Com `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `ML_REFRESH_TOKEN`
+  o token é renovado e guardado no banco. Sem credenciais, roda um mock (ofertas `DEMO`).
+- **Feeds CSV** de lojas/afiliados em `PRICE_FEEDS`. Antes de baixar, o robô lê o `robots.txt`
+  da loja, respeita `Crawl-delay` e espaça as requisições. Não há raspagem de páginas.
+- **CSV manual** pelo `/admin/csv` ou `pnpm prices:update --csv loja=arquivo.csv`.
+
+Cada anúncio é casado com uma peça por EAN, código do fabricante ou título (`src/domain/matching`).
+Casamento seguro entra no ar; duvidoso vai para `/admin/revisao`; combos e notebooks são ignorados.
+Mudanças de preço, PIX ou estoque viram histórico. Queda acima de 50% de uma vez vai para revisão.
+
+O job roda por `GET /api/cron/prices` com `Authorization: Bearer $CRON_SECRET`
+(agendado em `vercel.json`) ou pelo botão do painel `/admin` (senha em `ADMIN_PASSWORD`).
