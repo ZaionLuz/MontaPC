@@ -77,3 +77,18 @@ test("sugestão por orçamento abre editável no montador", async ({ page }) => 
   await expect(page).toHaveURL(/\/montar\?s=/);
   await expect(page.getByTestId("slot-gpu")).not.toContainText("Escolher");
 });
+
+test("compra pronta calcula frete pelo CEP", async ({ page }) => {
+  await page.goto("/simples?orcamento=5000&uso=jogos-1080p");
+  await page.getByRole("link", { name: "Editar no montador" }).first().click();
+  await page.waitForURL(/\/montar\?s=/);
+  const base = page.url().replace("/montar?", "/comprar?");
+
+  await page.goto(`${base}&cep=123`);
+  await expect(page.getByText("CEP inválido").first()).toBeVisible();
+
+  await page.goto(`${base}&cep=01310-100`);
+  const first = page.getByTestId("scenario").first();
+  await expect(first).toContainText("Menor preço");
+  await expect(first.getByRole("link").first()).toHaveAttribute("rel", /sponsored/);
+});
