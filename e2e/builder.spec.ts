@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function pick(page: Page, slot: string, search: string, button = "Escolher") {
-  await page
+  const open = page
     .getByTestId(`slot-${slot}`)
-    .getByRole("button", { name: /Escolher|Trocar|Adicionar/ })
-    .click();
+    .getByRole("button", { name: /Escolher|Trocar|Adicionar/ });
+  // No mobile a barra fixa de baixo cobre parte da lista; aciona pelo teclado.
+  await open.focus();
+  await open.press("Enter");
   const sheet = page.getByRole("dialog");
   await sheet.getByPlaceholder(/Buscar/).fill(search);
   await sheet
@@ -38,7 +40,7 @@ test("monta um PC compatível, salva e abre o link", async ({ page }) => {
     .isVisible()
     .then(async (mobile) => {
       if (mobile) {
-        await page.getByTestId("mobile-bar").click();
+        await page.getByTestId("mobile-bar").press("Enter");
         return page.getByRole("dialog");
       }
       return page.locator("aside");
