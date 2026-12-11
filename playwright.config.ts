@@ -23,6 +23,6 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
         // Ofertas DEMO ficam ocultas em produção; o e2e precisa delas.
-        env: { ALLOW_DEMO_IN_PRODUCTION: "true" },
+        env: { ALLOW_DEMO_IN_PRODUCTION: "true", ADMIN_PASSWORD: "e2e-admin" },
       },
 });

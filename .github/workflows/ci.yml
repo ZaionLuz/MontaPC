@@ -42,10 +42,10 @@ jobs:
         run: pnpm format:check
       - name: Typecheck
         run: pnpm typecheck
-      - name: Testes de unidade
-        run: pnpm test
       - name: Migrações e seed
         run: pnpm db:deploy && pnpm db:seed
+      - name: Testes (unidade e banco)
+        run: pnpm test
       - name: Build
         run: pnpm build
       - name: Navegador do Playwright
