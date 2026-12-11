@@ -31,6 +31,7 @@ export const demoReferencePrices: Record<string, number> = {
   "gigabyte-b550m-aorus-elite": 850,
   "asus-tuf-gaming-b550m-plus-wifi-ii": 1100,
   "msi-b550m-pro-vdh-wifi": 800,
+  "gigabyte-b550i-aorus-pro-ax": 1300,
   "asrock-a620m-hdv-m-2-plus": 650,
   "gigabyte-b650m-gaming-x-ax": 1100,
   "asus-tuf-gaming-b650m-plus-wifi": 1350,

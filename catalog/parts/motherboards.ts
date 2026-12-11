@@ -170,6 +170,42 @@ export const motherboards = entries("MOTHERBOARD", [
       biosFlashback: true,
     },
   },
+  {
+    brand: "Gigabyte",
+    model: "B550I AORUS PRO AX",
+    specs: {
+      socket: "AM4",
+      chipset: "B550",
+      formFactor: "Mini-ITX",
+      memoryType: "DDR4",
+      memorySlots: 2,
+      maxMemoryGB: 64,
+      maxMemorySpeedMTs: 5300,
+      m2Slots: [
+        {
+          name: "M2A_CPU",
+          source: "CPU",
+          interfaces: ["NVME"],
+          pcieGen: 4,
+          sizes: S2280,
+          sataSharing: null,
+        },
+        {
+          name: "M2B_SB",
+          source: "CHIPSET",
+          interfaces: ["NVME", "SATA"],
+          pcieGen: 3,
+          sizes: S2280,
+          sataSharing: null,
+        },
+      ],
+      sataPorts: 4,
+      videoOutputs: ["HDMI", "DisplayPort"],
+      pcieX16Slots: 1,
+      wifi: true,
+      biosFlashback: true,
+    },
+  },
   // ---------- AM5 ----------
   {
     brand: "ASRock",

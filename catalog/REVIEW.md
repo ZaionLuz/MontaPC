@@ -14,6 +14,7 @@ Hoje só a MSI MAG Z790 TOMAHAWK WIFI tem compartilhamento cadastrado (M2_3 em m
 - Gigabyte B550M AORUS ELITE: M2B_SB (PCIe 3.0 x2 ou x4?) e compartilhamento SATA.
 - ASUS TUF Gaming B550M-PLUS WIFI II: compartilhamento SATA do M.2_2.
 - MSI B550M PRO-VDH WIFI: M2_2 aceita SATA?
+- Gigabyte B550I AORUS PRO AX: velocidade máx. de RAM, M2B_SB aceita SATA?
 - ASRock A620M-HDV/M.2+: RAM máx., saídas de vídeo, segundo M.2 (Wi-Fi ou SSD?).
 - Gigabyte B650M GAMING X AX: número de slots M.2.
 - ASUS TUF Gaming B850-PLUS WIFI: slots M.2 e número de portas SATA.
