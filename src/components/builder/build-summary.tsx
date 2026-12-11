@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 import { saveBuildAction } from "@/app/montar/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { BuildSelection } from "@/domain/build";
+import { encodeSelection, type BuildSelection } from "@/domain/build";
 import { formatBRL } from "@/domain/pricing";
 import { CATEGORIES } from "./categories";
 import { IssueList } from "./issue-list";
@@ -164,6 +164,11 @@ export function BuildSummary({
       <CompatStatus view={view} />
       {!empty && (
         <div className="border-line flex flex-col gap-3 border-t pt-5">
+          <Button asChild>
+            <Link href={`/comprar?s=${encodeURIComponent(encodeSelection(selection))}`}>
+              Ver onde comprar, com frete
+            </Link>
+          </Button>
           <SaveShare
             key={JSON.stringify(selection)}
             selection={selection}
