@@ -14,3 +14,8 @@ Itens que precisam de conta, token ou aprovação. O código já tem interface +
       cadastrar a URL do feed CSV em `PRICE_FEEDS` e o modelo de link em `AFFILIATE_LINKS`.
 - [ ] Plano Hobby da Vercel só roda cron 1x/dia: ajustar `vercel.json` ou usar agendador externo
       chamando `/api/cron/prices` com o `CRON_SECRET`.
+
+## Frete (Fase 5)
+
+- [ ] Conferir as regras de frete estimadas das lojas em `catalog/stores.ts` (valores, frete grátis e prazos).
+- [ ] Opcional: criar conta no Melhor Envio e definir `MELHOR_ENVIO_TOKEN` para lojas sem regra.
