@@ -46,10 +46,10 @@ async function Content({ params }: { params: PageProps<"/b/[code]">["params"] })
 
 export default function BuildPage({ params }: PageProps<"/b/[code]">) {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-10">
+    <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-10">
       <Suspense fallback={<BuilderSkeleton />}>
         <Content params={params} />
       </Suspense>
-    </main>
+    </div>
   );
 }

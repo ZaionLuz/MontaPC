@@ -12,7 +12,11 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: { default: "MontaPC", template: "%s | MontaPC" },
+  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
+  title: { default: "MontaPC: monte seu PC com compatibilidade e frete", template: "%s | MontaPC" },
+  applicationName: "MontaPC",
+  openGraph: { type: "website", locale: "pt_BR", siteName: "MontaPC" },
+  twitter: { card: "summary_large_image" },
   description:
     "Monte seu PC com checagem de compatibilidade e receba a compra pronta: as melhores lojas, já com frete.",
 };
@@ -33,8 +37,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <a
+            href="#conteudo"
+            className="bg-accent text-background sr-only z-50 rounded-md px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          >
+            Pular para o conteúdo
+          </a>
           <SiteHeader />
-          <div className="flex flex-1 flex-col">{children}</div>
+          <main id="conteudo" className="flex-1">
+            {children}
+          </main>
           <SiteFooter />
         </ThemeProvider>
       </body>

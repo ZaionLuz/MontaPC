@@ -108,7 +108,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/simples">["sea
 
 export default function SimplesPage({ searchParams }: PageProps<"/simples">) {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-8 pb-10">
+    <div className="mx-auto w-full max-w-7xl px-4 pt-8 pb-10">
       <h1 className="wide text-3xl font-bold sm:text-4xl">Quanto você quer gastar?</h1>
       <p className="text-muted mt-2 mb-6 max-w-xl">
         Montamos 2 ou 3 opções compatíveis com o preço de hoje. Depois, dá para trocar qualquer peça
@@ -122,6 +122,6 @@ export default function SimplesPage({ searchParams }: PageProps<"/simples">) {
           <Results searchParams={searchParams} />
         </Suspense>
       </div>
-    </main>
+    </div>
   );
 }

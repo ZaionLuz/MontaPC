@@ -21,7 +21,7 @@ const SAMPLE = [
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4">
+    <div className="mx-auto w-full max-w-7xl px-4">
       <section className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-24">
         <div>
           <h1 className="wide max-w-[14ch] text-4xl leading-[1.05] font-bold sm:text-6xl">
@@ -59,6 +59,6 @@ export default function Home() {
           </figcaption>
         </figure>
       </section>
-    </main>
+    </div>
   );
 }

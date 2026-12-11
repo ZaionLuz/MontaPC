@@ -189,11 +189,11 @@ async function Comparison({
 
 export default function CompararPage({ searchParams }: PageProps<"/comparar">) {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-10">
+    <div className="mx-auto w-full max-w-5xl px-4 pt-6 pb-10">
       <h1 className="wide mb-6 text-2xl font-bold sm:text-3xl">Comparar builds</h1>
       <Suspense fallback={<div className="h-40" />}>
         <Comparison searchParams={searchParams} />
       </Suspense>
-    </main>
+    </div>
   );
 }
