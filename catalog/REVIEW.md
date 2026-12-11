@@ -55,3 +55,8 @@ Hoje só a MSI MAG Z790 TOMAHAWK WIFI tem compartilhamento cadastrado (M2_3 em m
 
 Valores de frete, mínimos de frete grátis (Amazon R$ 99, Mercado Livre R$ 79), CEPs de origem e
 prazos são estimativas a partir das políticas públicas. Conferir antes de divulgar.
+
+## Notebooks (catalog/parts/notebooks.ts)
+
+Configurações mudam por lote e loja (RAM, SSD, GPU). Conferir em especial: memória soldada vs.
+slot livre (IdeaPad Slim 3, Galaxy Book4, Vivobook 15), slots M.2 livres e bateria (Wh).

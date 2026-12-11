@@ -100,4 +100,15 @@ export const demoReferencePrices: Record<string, number> = {
   "deepcool-le520-240mm": 380,
   "cooler-master-masterliquid-240l-core-argb": 350,
   "arctic-liquid-freezer-iii-360": 650,
+  // Notebook
+  "acer-nitro-v15-anv15-51-58an": 4600,
+  "lenovo-loq-15irx9": 4900,
+  "asus-tuf-gaming-f15-fx507zc4": 4300,
+  "dell-g15-5530": 5200,
+  "lenovo-legion-5-15arp8": 7300,
+  "lenovo-ideapad-slim-3-15irh8": 3100,
+  "samsung-galaxy-book4-np750xgj": 3300,
+  "asus-vivobook-15-x1504za": 2900,
+  "acer-aspire-5-a515-57-55b8": 2800,
+  "apple-macbook-air-13-m2-8gb-256gb": 6500,
 };

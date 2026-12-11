@@ -4,6 +4,7 @@ import { coolers } from "./coolers";
 import { cpus } from "./cpus";
 import { gpus } from "./gpus";
 import { motherboards } from "./motherboards";
+import { notebooks } from "./notebooks";
 import { psus } from "./psus";
 import { ram } from "./ram";
 import { storage } from "./storage";
@@ -18,4 +19,5 @@ export const catalogParts: PartInput[] = [
   ...psus,
   ...cases,
   ...coolers,
+  ...notebooks,
 ];
