@@ -9,6 +9,7 @@ export const coolerRule: Rule = ({ cpu, cooler }) => {
           {
             code: "cooler.missing",
             severity: "warning",
+            missing: true,
             message: `O ${partName(cpu)} não vem com cooler na caixa. Escolha um cooler.`,
             parts: [cpu.slug],
           },

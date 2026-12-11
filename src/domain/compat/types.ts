@@ -13,6 +13,8 @@ export type Issue = {
   hint?: string;
   /** Slugs das peças envolvidas. */
   parts: string[];
+  /** O problema é a falta de uma peça (ex.: placa de vídeo), não uma incompatibilidade. */
+  missing?: true;
 };
 
 type P<T extends CatalogPart["type"]> = Extract<CatalogPart, { type: T }>;

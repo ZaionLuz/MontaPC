@@ -8,6 +8,7 @@ export const videoRule: Rule = ({ cpu, gpu, motherboard: mb }) => {
       {
         code: "video.none",
         severity: "error",
+        missing: true,
         message: `O ${partName(cpu)} não tem vídeo integrado. Sem placa de vídeo o PC não mostra imagem.`,
         hint: "Adicione uma placa de vídeo ou escolha um processador com vídeo integrado (ex.: Ryzen com G, Intel sem F).",
         parts: [cpu.slug],

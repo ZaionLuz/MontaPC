@@ -78,3 +78,13 @@ describe("motor de compatibilidade", () => {
     expect(missingCategories(okBuild())).toEqual([]);
   });
 });
+
+describe("peças faltando", () => {
+  it("CPU sem vídeo integrado não é incompatível só porque falta a placa de vídeo", () => {
+    const c = cpu({ integratedGraphics: null });
+    expect(checkCandidate({}, c).compatible).toBe(true);
+    const r = checkBuild({ cpu: c });
+    expect(r.status).toBe("ok");
+    expect(codes(r.issues)).toContain("video.none");
+  });
+});

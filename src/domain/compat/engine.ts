@@ -23,6 +23,7 @@ export const RULES: Rule[] = [
 const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 };
 
 export type BuildCheck = {
+  /** Status das incompatibilidades (peças faltando não contam; veja missingCategories). */
   status: "error" | "warning" | "ok";
   issues: Issue[];
   counts: Record<Severity, number>;
@@ -33,7 +34,7 @@ export function checkBuild(build: BuildParts): BuildCheck {
     (a, b) => ORDER[a.severity] - ORDER[b.severity],
   );
   const counts = { error: 0, warning: 0, info: 0 };
-  for (const i of issues) counts[i.severity]++;
+  for (const i of issues) if (!i.missing) counts[i.severity]++;
   return { status: counts.error ? "error" : counts.warning ? "warning" : "ok", issues, counts };
 }
 
@@ -76,8 +77,8 @@ export type CandidateCheck = {
 
 /** Avalia uma peça candidata contra a build atual: só os problemas que a envolvem. */
 export function checkCandidate(build: BuildParts, part: BuildPart): CandidateCheck {
-  const issues = checkBuild(withPart(build, part)).issues.filter((i) =>
-    i.parts.includes(part.slug),
+  const issues = checkBuild(withPart(build, part)).issues.filter(
+    (i) => !i.missing && i.parts.includes(part.slug),
   );
   return { part, compatible: !issues.some((i) => i.severity === "error"), issues };
 }
