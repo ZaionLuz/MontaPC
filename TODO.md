@@ -19,3 +19,9 @@ Itens que precisam de conta, token ou aprovação. O código já tem interface +
 
 - [ ] Conferir as regras de frete estimadas das lojas em `catalog/stores.ts` (valores, frete grátis e prazos).
 - [ ] Opcional: criar conta no Melhor Envio e definir `MELHOR_ENVIO_TOKEN` para lojas sem regra.
+
+## Alertas e usados (Fase 7)
+
+- [ ] Criar conta no Resend, verificar o domínio e definir `RESEND_API_KEY`, `EMAIL_FROM` e `SITE_URL`.
+      Sem isso, os e-mails de alerta só aparecem no log do servidor.
+- [ ] Cadastrar usados conferidos em `/admin/usados` (manual; o site não raspa OLX/Facebook).
