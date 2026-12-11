@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Builder } from "@/components/builder/builder";
 import { BuilderSkeleton } from "@/components/builder/builder-skeleton";
+import { decodeSelection } from "@/domain/build";
 import { getSavedBuild } from "@/server/builds";
 import { getBuilderCatalog } from "@/server/catalog/queries";
 
@@ -21,11 +22,12 @@ async function BuilderLoader({
     getBuilderCatalog(),
     from ? getSavedBuild(from) : null,
   ]);
+  const fromUrl = saved ? null : decodeSelection(typeof sp.s === "string" ? sp.s : null);
   return (
     <Builder
-      key={saved?.code ?? "rascunho"}
+      key={saved?.code ?? (fromUrl ? String(sp.s) : "rascunho")}
       items={items}
-      initial={saved?.selection}
+      initial={saved?.selection ?? fromUrl ?? undefined}
       forkedFrom={saved?.code}
     />
   );
