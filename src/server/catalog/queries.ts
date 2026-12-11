@@ -33,9 +33,29 @@ export async function getBuilderCatalog(): Promise<CatalogItem[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag(CATALOG_TAG);
+  return loadCatalog({ type: { in: BUILDER_TYPES } });
+}
 
+/** Notebooks ativos com ofertas. */
+export async function getNotebooks(): Promise<CatalogItem[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(CATALOG_TAG);
+  return loadCatalog({ type: "NOTEBOOK" });
+}
+
+/** Uma peça qualquer pelo slug (página da peça). */
+export async function getPartBySlug(slug: string): Promise<CatalogItem | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(CATALOG_TAG);
+  const [item] = await loadCatalog({ slug });
+  return item ?? null;
+}
+
+async function loadCatalog(where: { type?: PartType | { in: PartType[] }; slug?: string }) {
   const rows = await db.part.findMany({
-    where: { active: true, type: { in: BUILDER_TYPES } },
+    where: { active: true, ...where },
     orderBy: [{ type: "asc" }, { brand: "asc" }, { model: "asc" }],
     include: {
       offers: {
