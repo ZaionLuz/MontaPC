@@ -19,6 +19,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         <Link href="/admin/csv" className="hover:text-accent">
           Importar CSV
         </Link>
+        <Link href="/admin/usados" className="hover:text-accent">
+          Usados
+        </Link>
       </nav>
       {children}
     </div>

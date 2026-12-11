@@ -97,3 +97,42 @@ export async function reviewOfferAction(form: FormData) {
   revalidateTag(CATALOG_TAG, "max");
   revalidatePath("/admin/revisao");
 }
+
+const usedSchema = z.object({
+  partId: z.string().min(1),
+  platform: z.enum(["OLX", "Facebook Marketplace", "Enjoei", "Mercado Livre (usado)", "Outro"]),
+  url: z.url().refine((u) => u.startsWith("https://"), "use um link https"),
+  price: z
+    .string()
+    .transform((t) => Math.round(Number(t.replace(/\./g, "").replace(",", ".")) * 100))
+    .pipe(z.number().int().positive()),
+  city: z.string().max(80).optional(),
+  note: z.string().max(200).optional(),
+});
+
+export type UsedState = { ok?: boolean; error?: string };
+
+export async function addUsedOfferAction(_prev: UsedState, form: FormData): Promise<UsedState> {
+  await requireAdmin();
+  const raw = Object.fromEntries([...form.entries()].filter(([, v]) => v !== ""));
+  const parsed = usedSchema.safeParse(raw);
+  if (!parsed.success)
+    return {
+      error: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
+    };
+  const { price, ...data } = parsed.data;
+  await db.manualOffer.create({ data: { ...data, priceCents: price } });
+  revalidateTag(CATALOG_TAG, "max");
+  revalidatePath("/admin/usados");
+  return { ok: true };
+}
+
+export async function toggleUsedOfferAction(form: FormData) {
+  await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  const offer = await db.manualOffer.findUnique({ where: { id } });
+  if (!offer) return;
+  await db.manualOffer.update({ where: { id }, data: { active: !offer.active } });
+  revalidateTag(CATALOG_TAG, "max");
+  revalidatePath("/admin/usados");
+}
