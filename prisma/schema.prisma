@@ -136,6 +136,8 @@ model PriceHistory {
 model PriceSourceRun {
   id           String    @id @default(cuid())
   storeId      String
+  /// Id da fonte (ex.: "mercadolivre", "feed:kabum").
+  source       String    @default("")
   startedAt    DateTime  @default(now())
   finishedAt   DateTime?
   ok           Boolean   @default(false)
@@ -147,6 +149,15 @@ model PriceSourceRun {
   store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
 
   @@index([storeId, startedAt])
+}
+
+/// Tokens OAuth de integrações que rotacionam (ex.: Mercado Livre). Nunca exposto na UI.
+model IntegrationCredential {
+  id           String   @id
+  accessToken  String
+  refreshToken String
+  expiresAt    DateTime
+  updatedAt    DateTime @updatedAt
 }
 
 model Build {
